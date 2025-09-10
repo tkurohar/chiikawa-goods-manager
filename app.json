@@ -1,0 +1,9 @@
+{
+  "name": "Chiikawa Goods Manager",
+  "description": "ちいかわグッズ購入管理システム",
+  "repository": "https://github.com/your-username/chiikawa-goods-manager",
+  "logo": "https://raw.githubusercontent.com/your-username/chiikawa-goods-manager/main/public/favicon.ico",
+  "keywords": ["ちいかわ", "グッズ", "購入管理", "都道府県"],
+  "image": "heroku/nodejs",
+  "stack": "heroku-20"
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ちいかわグッズ購入管理システム</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- ヘッダー -->
+        <header class="header">
+            <div class="container">
+                <h1 class="logo">
+                    <i class="fas fa-heart"></i>
+                    ちいかわグッズ管理
+                </h1>
+                <nav class="nav">
+                    <button id="loginBtn" class="btn btn-outline">ログイン</button>
+                    <button id="registerBtn" class="btn btn-primary">新規登録</button>
+                    <div id="userMenu" class="user-menu" style="display: none;">
+                        <span id="userName"></span>
+                        <button id="logoutBtn" class="btn btn-outline">ログアウト</button>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- メインコンテンツ -->
+        <main class="main">
+            <!-- ログイン/登録フォーム -->
+            <div id="authSection" class="auth-section">
+                <div class="auth-container">
+                    <div class="auth-tabs">
+                        <button id="loginTab" class="tab active">ログイン</button>
+                        <button id="registerTab" class="tab">新規登録</button>
+                    </div>
+                    
+                    <form id="loginForm" class="auth-form">
+                        <h2>ログイン</h2>
+                        <div class="form-group">
+                            <label for="loginUsername">ユーザー名</label>
+                            <input type="text" id="loginUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">パスワード</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">ログイン</button>
+                    </form>
+
+                    <form id="registerForm" class="auth-form" style="display: none;">
+                        <h2>新規登録</h2>
+                        <div class="form-group">
+                            <label for="registerUsername">ユーザー名</label>
+                            <input type="text" id="registerUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">メールアドレス</label>
+                            <input type="email" id="registerEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">パスワード</label>
+                            <input type="password" id="registerPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">新規登録</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- メインアプリケーション -->
+            <div id="appSection" class="app-section" style="display: none;">
+                <div class="container">
+                    <!-- フィルター -->
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="prefectureFilter">都道府県</label>
+                            <select id="prefectureFilter">
+                                <option value="">すべて</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="categoryFilter">カテゴリ</label>
+                            <select id="categoryFilter">
+                                <option value="">すべて</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="searchInput">検索</label>
+                            <input type="text" id="searchInput" placeholder="商品名で検索...">
+                        </div>
+                    </div>
+
+                    <!-- タブ -->
+                    <div class="tabs">
+                        <button id="goodsTab" class="tab active">商品一覧</button>
+                        <button id="purchasesTab" class="tab">購入管理</button>
+                    </div>
+
+                    <!-- 商品一覧 -->
+                    <div id="goodsSection" class="content-section">
+                        <div class="goods-grid" id="goodsGrid">
+                            <!-- 商品カードがここに動的に追加されます -->
+                        </div>
+                    </div>
+
+                    <!-- 購入管理 -->
+                    <div id="purchasesSection" class="content-section" style="display: none;">
+                        <div class="purchases-controls">
+                            <button id="addPurchaseBtn" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> 商品を追加
+                            </button>
+                        </div>
+                        <div class="purchases-list" id="purchasesList">
+                            <!-- 購入アイテムがここに動的に追加されます -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- モーダル -->
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="modalBody"></div>
+            </div>
+        </div>
+
+        <!-- ローディング -->
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>読み込み中...</p>
+        </div>
+
+        <!-- 通知 -->
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

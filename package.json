@@ -1,0 +1,25 @@
+{
+  "name": "chiikawa-goods-manager",
+  "version": "1.0.0",
+  "description": "ちいかわグッズ購入管理システム",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "heroku-postbuild": "node seed.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "cors": "^2.8.5",
+    "multer": "^1.4.5-lts.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": ["ちいかわ", "グッズ", "購入管理", "都道府県"],
+  "author": "Chiikawa Goods Manager",
+  "license": "MIT"
+}
